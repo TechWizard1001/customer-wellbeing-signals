@@ -1,0 +1,107 @@
+{
+  "dataset_rows": 30000,
+  "behavioural_features": 24,
+  "test_rows": 9000,
+  "base_hardship_rate": 0.2212,
+  "lgbm_cv_auc_mean": 0.7873249573263296,
+  "lgbm_cv_auc_std": 0.009112017169859292,
+  "lgbm_test_auc": 0.7783886456094801,
+  "lgbm_test_pr_auc": 0.552657493834577,
+  "logreg_test_auc": 0.7476949525826699,
+  "logreg_test_pr_auc": 0.5084699352873387,
+  "hardship_found_by_reach": {
+    "top_5pct": 0.17327975891511804,
+    "top_10pct": 0.31039678553490707,
+    "top_20pct": 0.5067805123053741,
+    "top_30pct": 0.6303365143144148
+  },
+  "tiers": {
+    "Reach out now": {
+      "members": 1115,
+      "hardship_rate": 0.6547085201793722
+    },
+    "Check in": {
+      "members": 913,
+      "hardship_rate": 0.3877327491785323
+    },
+    "Keep an eye": {
+      "members": 2182,
+      "hardship_rate": 0.20531622364802934
+    },
+    "Doing okay": {
+      "members": 4790,
+      "hardship_rate": 0.09582463465553236
+    }
+  },
+  "fairness": {
+    "sex": {
+      "Female": {
+        "members": 5437,
+        "flag_rate": 0.21353687695420268,
+        "actual_hardship_rate": 0.209858377781865,
+        "hardship_caught": 0.544259421560035,
+        "auc": 0.7853599214645587
+      },
+      "Male": {
+        "members": 3563,
+        "flag_rate": 0.24333426887454393,
+        "actual_hardship_rate": 0.23856300870053326,
+        "hardship_caught": 0.5447058823529412,
+        "auc": 0.7677897270223976
+      }
+    },
+    "age_band": {
+      "21-29": {
+        "members": 2882,
+        "flag_rate": 0.24670367800138793,
+        "actual_hardship_rate": 0.2244968771686329,
+        "hardship_caught": 0.5795981452859351,
+        "auc": 0.7821015251945824
+      },
+      "30-39": {
+        "members": 3332,
+        "flag_rate": 0.20408163265306123,
+        "actual_hardship_rate": 0.1983793517406963,
+        "hardship_caught": 0.5264750378214826,
+        "auc": 0.7795782118807316
+      },
+      "40-49": {
+        "members": 1958,
+        "flag_rate": 0.2226762002042901,
+        "actual_hardship_rate": 0.2390194075587334,
+        "hardship_caught": 0.5235042735042735,
+        "auc": 0.7748236103940802
+      },
+      "50+": {
+        "members": 828,
+        "flag_rate": 0.2427536231884058,
+        "actual_hardship_rate": 0.25966183574879226,
+        "hardship_caught": 0.5395348837209303,
+        "auc": 0.7655525626920596
+      }
+    },
+    "education": {
+      "High school": {
+        "members": 1477,
+        "flag_rate": 0.26878808395396075,
+        "actual_hardship_rate": 0.25321597833446174,
+        "hardship_caught": 0.5454545454545454,
+        "auc": 0.7448063376013885
+      },
+      "Postgrad": {
+        "members": 3206,
+        "flag_rate": 0.18371802869619464,
+        "actual_hardship_rate": 0.18683718028696195,
+        "hardship_caught": 0.5175292153589316,
+        "auc": 0.7841553464955339
+      },
+      "University": {
+        "members": 4197,
+        "flag_rate": 0.2456516559447224,
+        "actual_hardship_rate": 0.24064808196330711,
+        "hardship_caught": 0.5633663366336633,
+        "auc": 0.782027077825448
+      }
+    }
+  }
+}
