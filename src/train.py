@@ -1,11 +1,11 @@
 """
-Train the Member Wellbeing Signals model, score every member, and write the outputs.
+Train the Customer Wellbeing Signals model, score every customer, and write the outputs.
 
     python src/train.py
 
 Outputs
   outputs/metrics.json          model performance + fairness audit numbers
-  outputs/member_scores.csv     wellbeing score, care tier and top 3 reasons for each test member
+  outputs/customer_scores.csv     wellbeing score, care tier and top 3 reasons for each test customer
   outputs/model.txt             the trained LightGBM model
 """
 
@@ -84,11 +84,11 @@ def main():
     model.fit(X_tr, y_tr)
     p = model.predict_proba(X_te)[:, 1]
 
-    # Score and tier every test member
+    # Score and tier every test customer
     score = pd.Series(np.round(100 * (1 - p)).astype(int), index=X_te.index, name="wellbeing_score")
     tier = tier_of(score)
 
-    # Plain-English reasons for each member (SHAP)
+    # Plain-English reasons for each customer (SHAP)
     explainer = shap.TreeExplainer(model)
     sv = explainer.shap_values(X_te)
     sv = sv[1] if isinstance(sv, list) else sv
@@ -101,7 +101,7 @@ def main():
         reasons.append([FEATURE_LABELS[c] for c in row.index[:3] if row[c] > 0])
 
     scores = pd.DataFrame({
-        "member_ref": [f"M{i:05d}" for i in X_te.index],
+        "customer_ref": [f"M{i:05d}" for i in X_te.index],
         "wellbeing_score": score.values,
         "care_tier": tier.values,
         "suggested_care": tier.map(CARE_ACTION).values,
@@ -110,9 +110,9 @@ def main():
         "why_3": [r[2] if len(r) > 2 else "" for r in reasons],
         "hardship_next_month": y_te.values,
     }, index=X_te.index).sort_values("wellbeing_score")
-    scores.to_csv(OUT / "member_scores.csv", index=False)
+    scores.to_csv(OUT / "customer_scores.csv", index=False)
 
-    # Lift: how much hardship do we find by reaching out to the lowest-scored X% of members?
+    # Lift: how much hardship do we find by reaching out to the lowest-scored X% of customers?
     order = np.argsort(-p)
     caught = np.cumsum(y_te.values[order]) / y_te.sum()
     reach = {f"top_{k}pct": float(caught[int(len(p) * k / 100) - 1]) for k in (5, 10, 20, 30)}
@@ -120,7 +120,7 @@ def main():
     # Tier summary
     tier_tbl = (pd.DataFrame({"tier": tier, "y": y_te})
                 .groupby("tier", observed=False)["y"].agg(["size", "mean"])
-                .rename(columns={"size": "members", "mean": "hardship_rate"}))
+                .rename(columns={"size": "customers", "mean": "hardship_rate"}))
 
     # Fairness audit: protected attributes never enter the model, but we still check outcomes.
     flagged = tier.isin(["Reach out now", "Check in"])
@@ -132,7 +132,7 @@ def main():
             if len(d) < 200:
                 continue
             rows[name] = {
-                "members": int(len(d)),
+                "customers": int(len(d)),
                 "flag_rate": float(d.flag.mean()),
                 "actual_hardship_rate": float(d.y.mean()),
                 # of the people who did hit hardship, what share did we reach out to first?
@@ -153,7 +153,7 @@ def main():
         "logreg_test_auc": float(roc_auc_score(y_te, base_p)),
         "logreg_test_pr_auc": float(average_precision_score(y_te, base_p)),
         "hardship_found_by_reach": reach,
-        "tiers": {k: {"members": int(v.members), "hardship_rate": float(v.hardship_rate)}
+        "tiers": {k: {"customers": int(v.customers), "hardship_rate": float(v.hardship_rate)}
                   for k, v in tier_tbl.iterrows()},
         "fairness": fairness,
     }

@@ -1,4 +1,4 @@
-member_ref,wellbeing_score,care_tier,suggested_care,why_1,why_2,why_3,hardship_next_month
+customer_ref,wellbeing_score,care_tier,suggested_care,why_1,why_2,why_3,hardship_next_month
 M25053,11,Reach out now,"Personal call from a trained hardship specialist, offer a repayment pause or plan",Repayment status this month,Longest repayment delay (months),Months behind on repayments (last 6),1
 M18094,12,Reach out now,"Personal call from a trained hardship specialist, offer a repayment pause or plan",Repayment status this month,Longest repayment delay (months),Months behind on repayments (last 6),1
 M24397,12,Reach out now,"Personal call from a trained hardship specialist, offer a repayment pause or plan",Repayment status this month,Longest repayment delay (months),Months behind on repayments (last 6),1

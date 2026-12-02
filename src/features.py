@@ -1,5 +1,5 @@
 """
-Behavioural feature engineering for the Member Wellbeing Signals model.
+Behavioural feature engineering for the Customer Wellbeing Signals model.
 
 The raw data gives six monthly snapshots per customer (Apr -> Sep 2005):
   * repayment status   pay_0 (Sep) ... pay_6 (Apr)
@@ -24,7 +24,7 @@ STATUS = ["pay_0", "pay_2", "pay_3", "pay_4", "pay_5", "pay_6"]          # newes
 BILL = [f"bill_amt{i}" for i in range(1, 7)]                              # newest -> oldest
 PAID = [f"pay_amt{i}" for i in range(1, 7)]                               # newest -> oldest
 
-# Plain-English names, used in charts and in the per-member "why" explanations.
+# Plain-English names, used in charts and in the per-customer "why" explanations.
 FEATURE_LABELS = {
     "status_now": "Repayment status this month",
     "months_behind_6m": "Months behind on repayments (last 6)",

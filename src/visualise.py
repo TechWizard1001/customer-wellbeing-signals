@@ -1,5 +1,5 @@
 """
-Build the figures for the Member Wellbeing Signals project.
+Build the figures for the Customer Wellbeing Signals project.
 Everything is drawn with matplotlib from the model outputs. No AI image generation.
 
     python src/visualise.py
@@ -53,7 +53,7 @@ SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7
 
 metrics = json.loads((OUT / "metrics.json").read_text())
 pred = pd.read_parquet(OUT / "test_predictions.parquet")
-scores = pd.read_csv(OUT / "member_scores.csv")
+scores = pd.read_csv(OUT / "customer_scores.csv")
 
 
 def finish(ax):
@@ -82,22 +82,22 @@ def fig_tiers():
         axl.hist(d, bins=bins, color=col, alpha=0.9, edgecolor="white", linewidth=0.3)
     axl.set_xlim(0, 100)
     axl.set_xlabel("Wellbeing score   (100 = financially comfortable)")
-    axl.set_ylabel("Members")
-    axl.set_title("Score distribution across members",
+    axl.set_ylabel("Customers")
+    axl.set_title("Score distribution across customers",
                   fontsize=14, color=INK, pad=8, loc="left", fontweight="semibold")
     finish(axl)
 
     # right: hardship rate by tier (the proof the score means something)
     order = ["Reach out now", "Check in", "Keep an eye", "Doing okay"]
     rates = [metrics["tiers"][t]["hardship_rate"] * 100 for t in order]
-    mem = [metrics["tiers"][t]["members"] for t in order]
+    mem = [metrics["tiers"][t]["customers"] for t in order]
     y = np.arange(len(order))[::-1]
     axr.barh(y, rates, color=[TIER_COLORS[t] for t in order], height=0.62,
              zorder=3)
     for yi, r, t, m in zip(y, rates, order, mem):
         axr.text(r + 1.5, yi, f"{r:.0f}%", va="center", ha="left",
                  fontsize=13, color=INK, fontweight="semibold")
-        axr.text(0.5, yi + 0.33, f"{t}  ·  {m:,} members", va="bottom", ha="left",
+        axr.text(0.5, yi + 0.33, f"{t}  ·  {m:,} customers", va="bottom", ha="left",
                  fontsize=11, color=SUB)
     axr.axvline(metrics["base_hardship_rate"] * 100, color=SUB, lw=1.3, ls=(0, (4, 3)), zorder=2)
     axr.text(metrics["base_hardship_rate"] * 100 + 1, -0.62, "portfolio average 22%",
@@ -111,9 +111,9 @@ def fig_tiers():
     finish(axr)
     axr.grid(axis="y", visible=False)
 
-    fig.suptitle("Member wellbeing score and care tiers",
+    fig.suptitle("Customer wellbeing score and care tiers",
                  x=0.012, y=0.95, ha="left", fontsize=18, color=INK, fontweight="semibold")
-    fig.text(0.012, 0.865, "Each member is scored 0-100 from six months of their own behaviour. "
+    fig.text(0.012, 0.865, "Each customer is scored 0-100 from six months of their own behaviour. "
              "The lower the score, the higher the hardship rate in the next month.",
              fontsize=12, color=SUB)
     footer(fig)
@@ -151,12 +151,12 @@ def fig_reach():
     ax.set_xticks(np.arange(0, 1.01, 0.2)); ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.set_xticklabels([f"{int(t*100)}%" for t in np.arange(0, 1.01, 0.2)])
     ax.set_yticklabels([f"{int(t*100)}%" for t in np.arange(0, 1.01, 0.2)])
-    ax.set_xlabel("Members we reach out to (lowest scores first)")
+    ax.set_xlabel("Customers we reach out to (lowest scores first)")
     ax.set_ylabel("Share of next-month hardship cases contacted")
     finish(ax)
     fig.suptitle("Hardship cases reached, by outreach size",
                  x=0.012, y=0.95, ha="left", fontsize=18, color=INK, fontweight="semibold")
-    fig.text(0.012, 0.86, "Contacting members lowest-scored first. The lowest-scored 20% contains about half of\n"
+    fig.text(0.012, 0.86, "Contacting customers lowest-scored first. The lowest-scored 20% contains about half of\n"
              "next month's hardship cases, against 20% if the same number were contacted at random.",
              fontsize=12, color=SUB, linespacing=1.4, va="top")
     footer(fig)
@@ -179,7 +179,7 @@ def fig_drivers():
     y = np.arange(len(imp))
     ax.barh(y, imp.values, color=cols, height=0.72, zorder=3)
     ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=11.5, color=INK)
-    ax.set_xlabel("Average effect on a member's score  (mean |SHAP|)")
+    ax.set_xlabel("Average effect on a customer's score  (mean |SHAP|)")
     finish(ax); ax.grid(axis="y", visible=False)
     ax.set_xticks([])
     for yi, v in zip(y, imp.values):
@@ -195,15 +195,15 @@ def fig_drivers():
 
 
 # =========================================================================
-# 4. One member, told like a story (a real test member's 6-month trajectory)
+# 4. One customer, told like a story (a real test customer's 6-month trajectory)
 # =========================================================================
-def fig_member_story():
+def fig_customer_story():
     raw = pd.read_csv(ROOT / "data" / "credit_card_clean.csv")
-    # pick a "Reach out now" member whose top reason is a recent slip / coverage drop
+    # pick a "Reach out now" customer whose top reason is a recent slip / coverage drop
     cand = scores[(scores.care_tier == "Reach out now")
                   & (scores.why_1.str.contains("slip|covering|behind|Credit used", case=False))]
     ref = cand.iloc[len(cand) // 2]
-    idx = int(ref.member_ref[1:])
+    idx = int(ref.customer_ref[1:])
     r = raw.loc[idx]
     months = ["Apr", "May", "Jun", "Jul", "Aug", "Sep"]
     bill = [r[f"bill_amt{i}"] for i in range(6, 0, -1)]
@@ -245,14 +245,14 @@ def fig_member_story():
     ax2.grid(False)
 
     why = [ref.why_1, ref.why_2, ref.why_3]
-    fig.suptitle(f"Member {ref.member_ref}: six months of balances and repayments",
+    fig.suptitle(f"Customer {ref.customer_ref}: six months of balances and repayments",
                  x=0.012, y=0.955, ha="left", fontsize=18, color=INK, fontweight="semibold")
     fig.text(0.012, 0.85,
              f"Score {ref.wellbeing_score}/100  ·  {ref.care_tier}.   "
              f"Top signals: {why[0].lower()}; {why[1].lower()}; {why[2].lower()}.",
              fontsize=12, color=SUB, wrap=True)
     footer(fig)
-    fig.savefig(FIG / "04_one_member_story.png", facecolor="white")
+    fig.savefig(FIG / "04_one_customer_story.png", facecolor="white")
     plt.close(fig)
 
 
@@ -275,10 +275,10 @@ def fig_fairness():
         ax.set_title(title, fontsize=13, color=INK, loc="left", pad=6, fontweight="semibold")
         ax.set_ylim(0, 85)
         finish(ax); ax.grid(axis="x", visible=False)
-    axes[0].set_ylabel("Of members who hit hardship,\nshare flagged in time")
+    axes[0].set_ylabel("Of customers who hit hardship,\nshare flagged in time")
     fig.suptitle("Fairness audit across protected groups",
                  x=0.012, y=0.95, ha="left", fontsize=18, color=INK, fontweight="semibold")
-    fig.text(0.012, 0.88, "Sex, age and education are excluded from the model. The share of at-risk members flagged\n"
+    fig.text(0.012, 0.88, "Sex, age and education are excluded from the model. The share of at-risk customers flagged\n"
              "in time holds roughly level across all three.",
              fontsize=12, color=SUB, linespacing=1.4, va="top")
     footer(fig)
@@ -290,6 +290,6 @@ if __name__ == "__main__":
     fig_tiers()
     fig_reach()
     fig_drivers()
-    fig_member_story()
+    fig_customer_story()
     fig_fairness()
     print("figures written to", FIG)

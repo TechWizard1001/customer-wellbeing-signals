@@ -17,33 +17,33 @@
   },
   "tiers": {
     "Reach out now": {
-      "members": 1115,
+      "customers": 1115,
       "hardship_rate": 0.6547085201793722
     },
     "Check in": {
-      "members": 913,
+      "customers": 913,
       "hardship_rate": 0.3877327491785323
     },
     "Keep an eye": {
-      "members": 2182,
+      "customers": 2182,
       "hardship_rate": 0.20531622364802934
     },
     "Doing okay": {
-      "members": 4790,
+      "customers": 4790,
       "hardship_rate": 0.09582463465553236
     }
   },
   "fairness": {
     "sex": {
       "Female": {
-        "members": 5437,
+        "customers": 5437,
         "flag_rate": 0.21353687695420268,
         "actual_hardship_rate": 0.209858377781865,
         "hardship_caught": 0.544259421560035,
         "auc": 0.7853599214645587
       },
       "Male": {
-        "members": 3563,
+        "customers": 3563,
         "flag_rate": 0.24333426887454393,
         "actual_hardship_rate": 0.23856300870053326,
         "hardship_caught": 0.5447058823529412,
@@ -52,28 +52,28 @@
     },
     "age_band": {
       "21-29": {
-        "members": 2882,
+        "customers": 2882,
         "flag_rate": 0.24670367800138793,
         "actual_hardship_rate": 0.2244968771686329,
         "hardship_caught": 0.5795981452859351,
         "auc": 0.7821015251945824
       },
       "30-39": {
-        "members": 3332,
+        "customers": 3332,
         "flag_rate": 0.20408163265306123,
         "actual_hardship_rate": 0.1983793517406963,
         "hardship_caught": 0.5264750378214826,
         "auc": 0.7795782118807316
       },
       "40-49": {
-        "members": 1958,
+        "customers": 1958,
         "flag_rate": 0.2226762002042901,
         "actual_hardship_rate": 0.2390194075587334,
         "hardship_caught": 0.5235042735042735,
         "auc": 0.7748236103940802
       },
       "50+": {
-        "members": 828,
+        "customers": 828,
         "flag_rate": 0.2427536231884058,
         "actual_hardship_rate": 0.25966183574879226,
         "hardship_caught": 0.5395348837209303,
@@ -82,21 +82,21 @@
     },
     "education": {
       "High school": {
-        "members": 1477,
+        "customers": 1477,
         "flag_rate": 0.26878808395396075,
         "actual_hardship_rate": 0.25321597833446174,
         "hardship_caught": 0.5454545454545454,
         "auc": 0.7448063376013885
       },
       "Postgrad": {
-        "members": 3206,
+        "customers": 3206,
         "flag_rate": 0.18371802869619464,
         "actual_hardship_rate": 0.18683718028696195,
         "hardship_caught": 0.5175292153589316,
         "auc": 0.7841553464955339
       },
       "University": {
-        "members": 4197,
+        "customers": 4197,
         "flag_rate": 0.2456516559447224,
         "actual_hardship_rate": 0.24064808196330711,
         "hardship_caught": 0.5633663366336633,

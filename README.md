@@ -1,8 +1,8 @@
-# Member Wellbeing Signals
+# Customer Wellbeing Signals
 
 A propensity model that reads a customer's own banking behaviour and flags, early and gently, who is drifting toward financial hardship, so a care team can reach out before a missed payment becomes a crisis.
 
-The point is not to chase defaults. It is to find the member who needs a hand while there is still time to offer one.
+The point is not to chase defaults. It is to find the customer who needs a hand while there is still time to offer one.
 
 ![Wellbeing score turned into care tiers](figures/01_wellbeing_tiers.png)
 
@@ -10,7 +10,7 @@ The point is not to chase defaults. It is to find the member who needs a hand wh
 
 Most risk models answer "who will default". This one is built around a softer, more useful question: **who is quietly struggling, and would a timely, human check-in change their year?**
 
-Every member gets a **wellbeing score from 0 to 100** (100 = financially comfortable). The score sorts them into four care tiers, each with a suggested action:
+Every customer gets a **wellbeing score from 0 to 100** (100 = financially comfortable). The score sorts them into four care tiers, each with a suggested action:
 
 | Tier | Suggested care |
 |------|----------------|
@@ -19,7 +19,7 @@ Every member gets a **wellbeing score from 0 to 100** (100 = financially comfort
 | Keep an eye | Helpful money-tips content, reminders on request |
 | Doing okay | No intervention |
 
-And because care only helps if it reaches the right people, the model is scored on exactly that: reaching out to the **lowest-scored 20% of members surfaces ~51% of everyone heading into hardship** next month, versus 20% if you reached out at random.
+And because care only helps if it reaches the right people, the model is scored on exactly that: reaching out to the **lowest-scored 20% of customers surfaces ~51% of everyone heading into hardship** next month, versus 20% if you reached out at random.
 
 ![Reach curve](figures/02_reach_curve.png)
 
@@ -34,13 +34,13 @@ A single late month tells you little. Financial stress shows up in *movement*: b
 
 ![What drives the score](figures/03_what_drives_the_score.png)
 
-Each member's score comes with the **top three plain-English reasons** behind it (via SHAP), so an outreach team sees *why* someone surfaced, not just a number. Here is one flagged member's six months, the kind of story the score is built to catch early:
+Each customer's score comes with the **top three plain-English reasons** behind it (via SHAP), so an outreach team sees *why* someone surfaced, not just a number. Here is one flagged customer's six months, the kind of story the score is built to catch early:
 
-![One member's story](figures/04_one_member_story.png)
+![One customer's story](figures/04_one_customer_story.png)
 
 ## Care has to be fair
 
-Age, sex, education and marital status are **deliberately excluded** from the model. It learns from behaviour alone. The outcome is still audited across those groups, and the share of at-risk members reached in time holds steady across sex, age band and education.
+Age, sex, education and marital status are **deliberately excluded** from the model. It learns from behaviour alone. The outcome is still audited across those groups, and the share of at-risk customers reached in time holds steady across sex, age band and education.
 
 ![Fairness audit](figures/05_fairness_audit.png)
 
@@ -58,7 +58,7 @@ Gradient-boosted trees (LightGBM), kept small and regularised, on a 70/30 split.
 
 ```bash
 pip install -r requirements.txt
-python src/train.py        # scores members, writes outputs/
+python src/train.py        # scores customers, writes outputs/
 python src/visualise.py    # renders figures/ from those outputs
 ```
 
@@ -68,7 +68,7 @@ python src/visualise.py    # renders figures/ from those outputs
 src/features.py    behavioural feature engineering (the interesting part)
 src/train.py       model, scoring, care tiers, fairness audit
 src/visualise.py   all five figures, pure matplotlib
-outputs/           metrics.json, per-member scores + reasons, saved model
+outputs/           metrics.json, per-customer scores + reasons, saved model
 figures/           the charts above
 ```
 
